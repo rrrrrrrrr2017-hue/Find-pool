@@ -1,0 +1,26 @@
+const axios = require('axios');
+
+async function getRaydiumPools() {
+    try {
+        // Send a request to retrieve data for all pools
+        const response = await axios.get('https://api.raydium.io/v2/main/pairs');
+        const pools = response.data;
+
+        // Address of the token we want to find
+        const targetTokenAddress = 'zSyuawLybV374Fiufx4bQnLnwfFRxX2cFsQ6kwKpump';
+
+        // Filter pools to find the one that contains the specified token address
+        const targetPool = pools.find(pool => pool.baseMint === targetTokenAddress || pool.quoteMint === targetTokenAddress);
+
+        if (targetPool) {
+            console.log("Found pool:");
+            console.log(targetPool);
+        } else {
+            console.log("Pool with the specified token address not found.");
+        }
+    } catch (error) {
+        console.error("Error retrieving pool data:", error);
+    }
+}
+
+getRaydiumPools();
